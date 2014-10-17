@@ -29,6 +29,27 @@ client.instanceof!SomeClient.shouldBeTrue;
 
 client.service.instanceof!SomeService.shouldBeTrue;
 ```
+## Register client with custom factory delegate and then resolve client with injected service
+```D
+Container container = new Container;
+container.register!IClient(r => new SomeClient(r.get!IService()));
+container.register!(IService, Singleton)(r => new SomeService());
+
+auto client = container.get!IClient();
+client.shouldNotBeNull;
+
+client
+   .instanceof!SomeClient
+   .shouldBeTrue;
+
+client.service
+   .instanceof!SomeService
+   .shouldBeTrue;
+
+IService s1 = container.get!IService;
+IService s2 = container.get!IService;
+s1.shouldEqual(s2);
+```
 
 ## Specify how to reuse resolved objects
 ```D
