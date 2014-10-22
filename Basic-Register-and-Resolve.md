@@ -7,6 +7,7 @@ class SomeService: IService { }
 interface IClient {
    @property IService service();
 }
+
 class SomeClient : IClient {
    public this(IService service) {
       _service = service;
@@ -15,7 +16,8 @@ class SomeClient : IClient {
    @property IService service() { return _service; }
 }
 ```
-## Register client and service as types and then resolve
+## Register as types
+You can register using `register!(I,C)`:
 
 ```D
 Container container = new Container;
@@ -29,11 +31,12 @@ client.instanceof!SomeClient.shouldBeTrue;
 
 client.service.instanceof!SomeService.shouldBeTrue;
 ```
-## Register client with custom factory delegate and then resolve client with injected service
+
+## Register with  factory delegate 
 ```D
 Container container = new Container;
-container.register!IClient(r => new SomeClient(r.get!IService()));
-container.register!(IService, Singleton)(r => new SomeService());
+container.register!IClient(c => new SomeClient(c.get!IService()));
+container.register!(IService, Singleton)(c => new SomeService());
 
 auto client = container.get!IClient();
 client.shouldNotBeNull;
