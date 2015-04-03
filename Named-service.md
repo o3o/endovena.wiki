@@ -13,7 +13,7 @@ container.register!(IService, AnotherService)("second");
 auto service = container.get!IService("second");
 service.instanceof!AnotherService.shouldBeTrue;
 ```
-Given named and default registerations, get without name returns default
+Given named and default registration, get without name returns default:
 
 ```D
 Container container = new Container;
@@ -23,7 +23,7 @@ auto service = container.get!IService();
 service.instanceof!Service.shouldBeTrue;
 ```
 
-Given named and default registerations, Get with name should return correspondingly named service
+Given named and default registration, get with name should return correspondingly named service:
 
 ```D
 Container container = new Container;
